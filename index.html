@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Mathematics — Exam Prep Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ece5d3;
+  --paper-2:#f6f1e4;
+  --ink:#232c22;
+  --ink-soft:#4d5a48;
+  --brass:#93712a;
+  --brass-deep:#6f5620;
+  --red:#8f3b34;
+  --green:#3f5d3a;
+  --line:#c7bb98;
+  --line-strong:#a89a6c;
+  --card:#f9f5e9;
+  --shadow: 0 2px 10px rgba(35,44,34,0.08);
+  --maxw: 1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background: var(--paper);
+  color:var(--ink);
+  font-family:'Source Serif 4', serif;
+  line-height:1.7;
+  font-size:16.5px;
+}
+::selection{ background: var(--brass); color:#fff; }
+
+.masthead{
+  background: linear-gradient(180deg, var(--ink) 0%, #1b2318 100%);
+  color: var(--paper-2);
+  padding: 38px 24px 30px;
+  text-align:center;
+  border-bottom: 6px double var(--brass);
+  position: relative;
+}
+.masthead .kicker{
+  font-family:'JetBrains Mono', monospace;
+  letter-spacing:3px;
+  font-size:12px;
+  text-transform:uppercase;
+  color: var(--brass);
+  margin-bottom:10px;
+}
+.masthead h1{
+  font-family:'Spectral', serif;
+  font-weight:700;
+  font-size: clamp(28px, 5vw, 46px);
+  margin: 0 0 8px;
+  letter-spacing:0.3px;
+}
+.masthead p.sub{
+  font-family:'Source Serif 4', serif;
+  font-style: italic;
+  color:#cfc9b3;
+  max-width:700px;
+  margin: 0 auto;
+  font-size:15.5px;
+}
+.masthead .stamp{
+  position:absolute;
+  top:18px; right:24px;
+  border:2px solid var(--red);
+  color:#d98d84;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  padding:6px 10px;
+  transform: rotate(6deg);
+  border-radius:4px;
+  letter-spacing:1px;
+  opacity:0.85;
+}
+.masthead .meta{
+  margin-top:14px;
+  display:flex;
+  gap:18px;
+  justify-content:center;
+  flex-wrap:wrap;
+  font-family:'JetBrains Mono', monospace;
+  font-size:11.5px;
+  color:#cfc9b3;
+}
+.masthead .meta span{ border:1px solid #4a5540; padding:4px 10px; border-radius:3px; }
+
+.layout{
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display:grid;
+  grid-template-columns: 270px 1fr;
+  gap: 0;
+  align-items:start;
+}
+@media (max-width: 900px){
+  .layout{ grid-template-columns: 1fr; }
+}
+
+.sidebar{
+  position: sticky;
+  top: 0;
+  align-self:start;
+  max-height:100vh;
+  overflow-y:auto;
+  padding: 26px 18px 40px 24px;
+  border-right: 1px solid var(--line-strong);
+}
+@media (max-width:900px){
+  .sidebar{ position:static; max-height:none; border-right:none; border-bottom: 2px solid var(--line-strong); padding-bottom:16px;}
+}
+.sidebar h2{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color: var(--brass-deep);
+  margin: 4px 0 14px;
+  border-bottom:1px solid var(--line-strong);
+  padding-bottom:8px;
+}
+.sidebar ol{
+  list-style:none;
+  margin:0; padding:0;
+  counter-reset: toc;
+}
+.sidebar li{ margin-bottom: 3px; }
+.sidebar a{
+  counter-increment: toc;
+  display:flex;
+  gap:10px;
+  align-items:baseline;
+  text-decoration:none;
+  color: var(--ink);
+  font-size:14px;
+  padding:7px 8px;
+  border-radius:3px;
+  transition: background 0.15s, color 0.15s;
+}
+.sidebar a::before{
+  content: counter(toc, decimal-leading-zero);
+  font-family:'JetBrains Mono', monospace;
+  color: var(--brass);
+  font-size:12px;
+  flex-shrink:0;
+}
+.sidebar a:hover, .sidebar a.active{
+  background: var(--card);
+  color: var(--red);
+}
+.sidebar .note{
+  margin-top:18px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--ink-soft);
+  border-left:2px solid var(--brass);
+  padding:8px 10px;
+  background: var(--card);
+}
+
+main{ padding: 30px 26px 80px; min-width:0; }
+
+.chapter{
+  background: var(--paper-2);
+  border:1px solid var(--line-strong);
+  border-radius:4px;
+  box-shadow: var(--shadow);
+  margin-bottom: 34px;
+  overflow:hidden;
+  scroll-margin-top: 14px;
+}
+.chapter > .head{
+  display:flex;
+  align-items:center;
+  gap: 18px;
+  padding: 18px 24px;
+  background: linear-gradient(180deg, #2a3527, #202a1e);
+  color: var(--paper-2);
+  border-bottom: 3px double var(--brass);
+}
+.chapter > .head .accno{
+  font-family:'JetBrains Mono', monospace;
+  font-size:12px;
+  color: var(--brass);
+  border:1px solid var(--brass);
+  padding: 5px 9px;
+  border-radius: 3px;
+  white-space:nowrap;
+}
+.chapter > .head h2{
+  font-family:'Spectral', serif;
+  font-weight:600;
+  font-size: clamp(19px, 2.6vw, 25px);
+  margin:0;
+}
+.chapter .body{ padding: 22px 26px 8px; }
+
+.chapter .body h3{
+  font-family:'Spectral', serif;
+  color: var(--brass-deep);
+  font-size:19px;
+  margin: 26px 0 8px;
+  padding-bottom:6px;
+  border-bottom: 1px solid var(--line);
+}
+.chapter .body h3:first-child{ margin-top:4px; }
+.chapter .body h4{
+  font-family:'Spectral', serif;
+  font-size:16px;
+  color: var(--ink);
+  margin: 18px 0 6px;
+}
+.chapter .body p{ margin: 8px 0 12px; }
+.chapter .body ul, .chapter .body ol{ margin: 6px 0 14px; padding-left:22px; }
+.chapter .body li{ margin-bottom:5px; }
+
+.box{
+  border-left: 4px solid var(--brass);
+  background: var(--card);
+  padding: 12px 16px;
+  margin: 14px 0;
+  border-radius: 0 4px 4px 0;
+}
+.box.law{ border-left-color: var(--green); }
+.box.law .tag{ color: var(--green); }
+.box.formula{ border-left-color: var(--red); }
+.box.formula .tag{ color: var(--red); }
+.box.example{ border-left-color: #4a6a8a; }
+.box.example .tag{ color: #4a6a8a; }
+.box .tag{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color: var(--brass-deep);
+  display:block;
+  margin-bottom:6px;
+  font-weight:700;
+}
+.formula-text{
+  font-family:'JetBrains Mono', monospace;
+  font-size:14.5px;
+  background: #f2ece0;
+  padding:8px 12px;
+  border-radius:3px;
+  display:inline-block;
+  margin: 4px 0;
+  line-height:1.8;
+}
+
+table{
+  border-collapse:collapse;
+  width:100%;
+  margin: 14px 0 20px;
+  font-size:14.5px;
+  background: var(--paper-2);
+}
+table caption{
+  text-align:left;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--ink-soft);
+  margin-bottom:6px;
+}
+th, td{
+  border: 1px solid var(--line-strong);
+  padding: 8px 10px;
+  text-align:left;
+}
+th{
+  background: #ddd3ab;
+  font-family:'Spectral', serif;
+  font-weight:600;
+  color: var(--brass-deep);
+}
+tr:nth-child(even) td{ background: #f2ecdc; }
+td.num, th.num{ text-align:right; font-family:'JetBrains Mono', monospace; }
+
+.quickbox{
+  background: #1f281c;
+  color: #ece5d3;
+  border-radius:4px;
+  padding: 16px 20px;
+  margin: 22px 0 6px;
+}
+.quickbox .tag{ color: var(--brass); font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; }
+.quickbox ul{ margin:8px 0 0; padding-left:20px; }
+.quickbox li{ margin-bottom:5px; }
+
+.ledger-divider{
+  border:none;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  height:4px;
+  margin: 30px 0;
+  opacity:0.15;
+}
+
+.top-link{
+  display:inline-block;
+  margin-top:10px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  color: var(--brass-deep);
+  text-decoration:none;
+  border-bottom:1px dashed var(--brass-deep);
+}
+
+@media print{
+  .sidebar{ display:none; }
+  .layout{ grid-template-columns: 1fr; }
+  .chapter{ box-shadow:none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="stamp">EXAM READY</div>
+  <div class="kicker">National University · BBA · Accounting Department</div>
+  <h1>Business Mathematics</h1>
+  <p class="sub">সম্পূর্ণ সিলেবাসের বেসিক থেকে অ্যাডভান্সড কনসেপ্ট — একটাই ledger-এ, প্রথমবার পড়েই যাতে বোঝা যায়।</p>
+  <div class="meta">
+    <span>Paper Code: 222507</span>
+    <span>Marks: 100</span>
+    <span>Credits: 4</span>
+    <span>Class Hours: 60</span>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="sidebar">
+    <h2>Table of Contents</h2>
+    <ol>
+      <li><a href="#ch1">Number System</a></li>
+      <li><a href="#ch2">Indices and Logarithms</a></li>
+      <li><a href="#ch3">Theory of Sets</a></li>
+      <li><a href="#ch4">Straight Lines &amp; Linear Equations</a></li>
+      <li><a href="#ch5">Quadratic Equations</a></li>
+      <li><a href="#ch6">Permutations and Combinations</a></li>
+      <li><a href="#ch7">Progression</a></li>
+      <li><a href="#ch8">Mathematics of Finance</a></li>
+      <li><a href="#ch9">Matrices &amp; Determinants</a></li>
+      <li><a href="#ch10">Differentiation, Integration &amp; Use in Business</a></li>
+    </ol>
+    <div class="note">Tip: <span style="color:var(--red)">লাল বক্স</span> = formula, <span style="color:var(--green)">সবুজ বক্স</span> = মূল rule/property, নীল বক্স = solved example। Exam-এর আগে শুধু বক্সগুলো ও Quick Recall revise করলেই দ্রুত মনে পড়বে। Math বিষয় বলে নিজে হাতে-কলমে example গুলো একবার সমাধান করার চেষ্টা করো।</div>
+  </nav>
+
+  <main>
+
+  <!-- ================= CHAPTER 1 ================= -->
+  <section class="chapter" id="ch1">
+    <div class="head">
+      <span class="accno">Ch. 01</span>
+      <h2>Number System</h2>
+    </div>
+    <div class="body">
+
+      <h3>1.1 সংখ্যার শ্রেণীবিভাগ — বেসিক থেকে শুরু</h3>
+      <p>Business Mathematics-এর ভিত্তি হলো সংখ্যা পদ্ধতি বোঝা। সব ধরনের সংখ্যা একসাথে মিলে <strong>Complex Number System</strong> তৈরি করে, যার মধ্যে ধাপে ধাপে ছোট ছোট সেট রয়েছে।</p>
+
+      <div class="box">
+        <span class="tag">সংখ্যার প্রধান শ্রেণী</span>
+        <ul>
+          <li><strong>Natural Numbers (N):</strong> 1, 2, 3, 4, ... — গণনার জন্য ব্যবহৃত সংখ্যা</li>
+          <li><strong>Whole Numbers (W):</strong> 0, 1, 2, 3, ... — Natural Number + শূন্য</li>
+          <li><strong>Integers (Z):</strong> ..., −2, −1, 0, 1, 2, ... — ধনাত্মক, ঋণাত্মক ও শূন্য</li>
+          <li><strong>Rational Numbers (Q):</strong> যেসব সংখ্যাকে p/q আকারে লেখা যায় (q ≠ 0, p ও q উভয়ই integer) — যেমন 1/2, 3, −4/5, 0.75</li>
+          <li><strong>Irrational Numbers:</strong> যেসব সংখ্যাকে p/q আকারে লেখা যায় না — দশমিকের পর অসীম ও অনিয়মিত (non-repeating, non-terminating) — যেমন √2, π, e</li>
+          <li><strong>Real Numbers (R):</strong> Rational ও Irrational Number-এর সমষ্টি</li>
+        </ul>
+      </div>
+
+      <h4>Prime Number</h4>
+      <p><strong>Prime Number</strong> হলো এমন একটা সংখ্যা যা ১ এর চেয়ে বড় এবং যার শুধুমাত্র দুইটা গুণনীয়ক (factor) আছে — ১ এবং নিজেই। যেমন: 2, 3, 5, 7, 11, 13...। উল্লেখ্য, 2 হলো একমাত্র জোড় Prime Number, বাকি সব prime সংখ্যা বিজোড়।</p>
+      <p>যে সংখ্যার ১ ও নিজে ছাড়াও অন্য গুণনীয়ক আছে তাকে <strong>Composite Number</strong> বলে (যেমন 4, 6, 8, 9)।</p>
+
+      <h4>Even ও Odd Numbers-এর বৈশিষ্ট্য</h4>
+      <table>
+        <thead><tr><th>ধরন</th><th>সংজ্ঞা</th><th>যোগফলের বৈশিষ্ট্য</th></tr></thead>
+        <tbody>
+          <tr><td>Even Number</td><td>2 দিয়ে নিঃশেষে বিভাজ্য (2n আকারে লেখা যায়)</td><td>Even + Even = Even; Even + Odd = Odd</td></tr>
+          <tr><td>Odd Number</td><td>2 দিয়ে বিভাজ্য নয় (2n+1 আকারে লেখা যায়)</td><td>Odd + Odd = Even; Odd × Odd = Odd</td></tr>
+        </tbody>
+      </table>
+
+      <h4>Imaginary ও Complex Number</h4>
+      <div class="box formula">
+        <span class="tag">সংজ্ঞা ও ফর্ম</span>
+        <div class="formula-text">i = √(−1), অর্থাৎ i² = −1 (Imaginary Unit)<br>Complex Number-এর সাধারণ রূপ: z = a + bi, যেখানে a = Real অংশ, b = Imaginary অংশ</div>
+        <p style="margin-top:8px;">যখন b = 0 হয়, তখন সংখ্যাটা সম্পূর্ণ Real হয়ে যায়; যখন a = 0 হয়, তখন সেটা সম্পূর্ণ Imaginary (Purely Imaginary) হয়।</p>
+      </div>
+      <div class="box example">
+        <span class="tag">Example</span>
+        <p>√(−9) = √9 × √(−1) = 3i। যদি z = 4 + 3i হয়, তাহলে এর Real অংশ 4, এবং Imaginary অংশ 3।</p>
+      </div>
+
+      <h3>1.2 Sequence ও Series</h3>
+      <p><strong>Sequence</strong> হলো একটা নির্দিষ্ট নিয়মে সাজানো সংখ্যার ক্রম (যেমন 2, 4, 6, 8, ...)। যখন Sequence-এর পদগুলো যোগচিহ্ন দিয়ে যুক্ত করা হয় (2 + 4 + 6 + 8 + ...), তখন সেটাকে <strong>Series</strong> বলে।</p>
+
+      <h4>Divergence of a Sequence</h4>
+      <p>একটা Sequence-এর পদগুলো যদি একটা নির্দিষ্ট সসীম মানের (finite limit) দিকে ধাবিত না হয়ে ক্রমাগত বাড়তে/কমতে থাকে বা কোনো নির্দিষ্ট প্যাটার্ন ছাড়াই দোদুল্যমান (oscillate) থাকে, তাহলে সেই Sequence-কে <strong>Divergent</strong> বলা হয়। যদি একটা নির্দিষ্ট মানের কাছাকাছি চলে আসে, তাহলে সেটা <strong>Convergent</strong>।</p>
+
+      <h4>Sigma (Σ) Notation</h4>
+      <div class="box formula">
+        <span class="tag">Sigma Notation-এর ব্যবহার</span>
+        <div class="formula-text">Σ(i=1 to n) aᵢ = a₁ + a₂ + a₃ + ... + aₙ</div>
+        <p style="margin-top:8px;">এটা একটা সংক্ষিপ্ত (compact) উপায়ে অনেকগুলো পদের যোগফল প্রকাশ করার পদ্ধতি — বড় series লেখার সময় সময় বাঁচায়।</p>
+      </div>
+
+      <h4>Sum of First n Natural Numbers</h4>
+      <div class="box formula">
+        <span class="tag">গুরুত্বপূর্ণ Formula-সমূহ</span>
+        <div class="formula-text">
+          Σn = n(n+1)/2  — প্রথম n সংখ্যক প্রাকৃতিক সংখ্যার যোগফল<br>
+          Σn² = n(n+1)(2n+1)/6  — প্রথম n সংখ্যক প্রাকৃতিক সংখ্যার বর্গের যোগফল<br>
+          Σn³ = [n(n+1)/2]²  — প্রথম n সংখ্যক প্রাকৃতিক সংখ্যার ঘনের যোগফল
+        </div>
+      </div>
+      <div class="box example">
+        <span class="tag">Example</span>
+        <p>প্রথম ১০টা প্রাকৃতিক সংখ্যার যোগফল = 10×11/2 = 55। প্রথম ৫টা সংখ্যার বর্গের যোগফল = 5×6×11/6 = 55।</p>
+      </div>
+
+      <div class="quickbox">
+        <span class="tag">Quick Recall</span>
+        <ul>
+          <li>N ⊂ W ⊂ Z ⊂ Q ⊂ R — সংখ্যার শ্রেণীবিভাগের এই ধারাক্রম মনে রাখো।</li>
+          <li>i² = −1 — Complex Number-এর মূল ভিত্তি।</li>
+          <li>Σn = n(n+1)/2 — সবচেয়ে বেশি ব্যবহৃত formula, মুখস্থ রাখো।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 2 ================= -->
+  <section class="chapter" id="ch2">
+    <div class="head">
+      <span class="accno">Ch. 02</span>
+      <h2>Indices and Logarithms</h2>
+    </div>
+    <div class="body">
+
+      <h3>2.1 Indices (সূচক) — বেসিক ধারণা</h3>
+      <p>যখন একটা সংখ্যাকে (base) বারবার নিজের সাথে গুণ করা হয়, তখন কতবার গুণ হলো তা প্রকাশ করতে <strong>Index/Exponent/Power</strong> ব্যবহার করা হয়। যেমন: aⁿ মানে a-কে n বার গুণ করা হয়েছে।</p>
+
+      <h4>Laws of Indices</h4>
+      <div class="box formula">
+        <span class="tag">সূচকের মূল নিয়মসমূহ</span>
+        <div class="formula-text">
+          aᵐ × aⁿ = aᵐ⁺ⁿ<br>
+          aᵐ ÷ aⁿ = aᵐ⁻ⁿ<br>
+          (aᵐ)ⁿ = aᵐⁿ<br>
+          a⁰ = 1  (a ≠ 0)<br>
+          a⁻ⁿ = 1/aⁿ<br>
+          (ab)ⁿ = aⁿbⁿ<br>
+          (a/b)ⁿ = aⁿ/bⁿ<br>
+          a^(1/n) = ⁿ√a  (n-তম মূল)
+        </div>
+      </div>
+
+      <h4>Positive ও Fractional Indices</h4>
+      <ul>
+        <li><strong>Positive Index:</strong> সাধারণ পূর্ণসংখ্যা সূচক — যেমন a³ = a×a×a</li>
+        <li><strong>Fractional Index:</strong> সূচক ভগ্নাংশ আকারে থাকলে তা root বোঝায় — a^(m/n) = ⁿ√(aᵐ)</li>
+      </ul>
+      <div class="box example">
+        <span class="tag">Example</span>
+        <p>8^(2/3) = ³√(8²) = ³√64 = 4। আবার, 25^(1/2) = √25 = 5।</p>
+      </div>
+
+      <h3>2.2 Logarithm (লগারিদম)</h3>
+      <p>Logarithm হলো Index-এর বিপরীত ধারণা (inverse operation) — কোনো একটা নির্দিষ্ট সংখ্যা (base) কে কত ঘাত (power) করলে একটা নির্দিষ্ট মান পাওয়া যাবে তা বের করার পদ্ধতি।</p>
+      <div class="box formula">
+        <span class="tag">মূল সংজ্ঞা</span>
+        <div class="formula-text">যদি aˣ = N হয়, তাহলে log_a N = x  (a ≠ 1, a &gt; 0, N &gt; 0)</div>
+      </div>
+
+      <h4>Laws of Logarithm</h4>
+      <div class="box formula">
+        <span class="tag">Logarithm-এর মূল সূত্র</span>
+        <div class="formula-text">
+          log_a(MN) = log_a M + log_a N  (গুণফলের লগ = লগের যোগফল)<br>
+          log_a(M/N) = log_a M − log_a N  (ভাগফলের লগ = লগের বিয়োগফল)<br>
+          log_a(Mⁿ) = n × log_a M<br>
+          log_a a = 1<br>
+          log_a 1 = 0<br>
+          log_a M = (log_b M)/(log_b a)  (Change of Base Formula)
+        </div>
+      </div>
+
+      <h4>Common Logarithm ও Natural Logarithm</h4>
+      <ul>
+        <li><strong>Common Logarithm:</strong> Base 10-ভিত্তিক লগারিদম (log₁₀), সাধারণত log লিখলেই এটা বোঝানো হয়</li>
+        <li><strong>Natural Logarithm:</strong> Base e (≈ 2.71828)-ভিত্তিক লগারিদম, ln দিয়ে প্রকাশ করা হয়</li>
+      </ul>
+
+      <h4>Logarithm Table ও Antilogarithm ব্যবহার</h4>
+      <div class="box">
+        <span class="tag">ব্যবহারিক পদ্ধতি</span>
+        <p>একটা সংখ্যার Common Logarithm দুই অংশে থাকে: <strong>Characteristic</strong> (পূর্ণসংখ্যা অংশ, দশমিক বিন্দুর অবস্থান বোঝায়) ও <strong>Mantissa</strong> (দশমিক অংশ, Log Table থেকে পাওয়া যায়)। <strong>Antilogarithm</strong> হলো লগারিদমের বিপরীত প্রক্রিয়া — একটা লগ মান থেকে মূল সংখ্যায় ফিরে যাওয়া (Antilog Table ব্যবহার করে)।</p>
+      </div>
+      <div class="box example">
+        <span class="tag">Example</span>
+        <p>log 250 = log(2.5 × 10²) = log 2.5 + 2 = 0.3979 + 2 = 2.3979। এখানে Characteristic = 2, Mantissa = 0.3979 (log table থেকে প্রাপ্ত)।</p>
+      </div>
+
+      <h3>2.3 Exponential Series ও Logarithmic Series</h3>
+      <div class="box formula">
+        <span class="tag">গুরুত্বপূর্ণ Series</span>
+        <div class="formula-text">
+          Exponential Series: eˣ = 1 + x + x²/2! + x³/3! + ... (∞ পর্যন্ত)<br>
+          Logarithmic Series: ln(1+x) = x − x²/2 + x³/3 − x⁴/4 + ... (|x| &lt; 1-এর জন্য প্রযোজ্য)
+        </div>
+        <p style="margin-top:8px;">এই series-গুলো e ও ln-এর মান আনুমানিকভাবে (approximate) হিসাব করতে ব্যবহৃত হয়, বিশেষত compound interest ও growth-related সমস্যায়।</p>
+      </div>
+
+      <div class="quickbox">
+        <span class="tag">Quick Recall</span>
+        <ul>
+          <li>Index ও Logarithm একে অপরের বিপরীত প্রক্রিয়া — aˣ = N ⟺ log_a N = x।</li>
+          <li>log(MN) = log M + log N; log(M/N) = log M − log N — এই দুইটা সবচেয়ে বেশি ব্যবহৃত হয়।</li>
+          <li>log_a a = 1 এবং log_a 1 = 0 — এই দুইটা বেসিক identity মুখস্থ রাখো।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 3 ================= -->
+  <section class="chapter" id="ch3">
+    <div class="head">
+      <span class="accno">Ch. 03</span>
+      <h2>Theory of Sets</h2>
+    </div>
+    <div class="body">
+
+      <h3>3.1 Set-এর বেসিক ধারণা</h3>
+      <p><strong>Set</strong> হলো সুনির্দিষ্টভাবে সংজ্ঞায়িত বস্তু বা উপাদানের (elements) একটা সংগ্রহ। যেমন: A = {1, 2, 3, 4} একটা Set।</p>
+
+      <h4>Different Types of Sets</h4>
+      <table>
+        <thead><tr><th>ধরন</th><th>ব্যাখ্যা</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Finite Set</strong></td><td>নির্দিষ্ট সংখ্যক উপাদান আছে — যেমন {1, 2, 3}</td></tr>
+          <tr><td><strong>Infinite Set</strong></td><td>অসীম সংখ্যক উপাদান — যেমন সব প্রাকৃতিক সংখ্যার সেট</td></tr>
+          <tr><td><strong>Empty/Null Set (∅)</strong></td><td>কোনো উপাদান নেই এমন সেট</td></tr>
+          <tr><td><strong>Universal Set (U)</strong></td><td>আলোচ্য বিষয়ের সব সম্ভাব্য উপাদান নিয়ে গঠিত সেট, যার মধ্যে বাকি সব সেট অন্তর্ভুক্ত</td></tr>
+          <tr><td><strong>Subset (A ⊆ B)</strong></td><td>A-এর সব উপাদান যদি B-তেও থাকে, তাহলে A হলো B-এর Subset</td></tr>
+          <tr><td><strong>Equal Sets</strong></td><td>দুইটা সেটে ঠিক একই উপাদান আছে</td></tr>
+          <tr><td><strong>Disjoint Sets</strong></td><td>দুইটা সেটের মধ্যে কোনো সাধারণ উপাদান নেই</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3.2 Set Operations</h3>
+
+      <div class="box formula">
+        <span class="tag">মূল Operation-সমূহ</span>
+        <div class="formula-text">
+          Union: A ∪ B = {x : x ∈ A অথবা x ∈ B}  (দুইটা সেটের সব উপাদান একসাথে)<br>
+          Intersection: A ∩ B = {x : x ∈ A এবং x ∈ B}  (উভয় সেটে থাকা সাধারণ উপাদান)<br>
+          Difference: A − B = {x : x ∈ A কিন্তু x ∉ B}  (শুধু A-তে থাকা উপাদান, B-তে নেই)<br>
+          Complement: A′ = {x : x ∈ U কিন্তু x ∉ A}  (Universal Set-এ থাকা কিন্তু A-তে নেই এমন উপাদান)
+        </div>
+      </div>
+
+      <h4>Cartesian Product</h4>
+      <div class="box formula">
+        <span class="tag">সংজ্ঞা</span>
+        <div class="formula-text">A × B = {(a, b) : a ∈ A, b ∈ B}  — A ও B-এর সব সম্ভাব্য Ordered Pair-এর সেট</div>
+        <p style="margin-top:6px;">যদি A-তে m সংখ্যক এবং B-তে n সংখ্যক উপাদান থাকে, তাহলে A × B-তে মোট m×n সংখ্যক Ordered Pair থাকবে।</p>
+      </div>
+      <div class="box example">
+        <span class="tag">Example</span>
+        <p>A = {1, 2}, B = {x, y} হলে, A × B = {(1,x), (1,y), (2,x), (2,y)} — মোট 2×2 = 4টা pair।</p>
+      </div>
+
+      <h3>3.3 Venn Diagram</h3>
+      <p>Venn Diagram হলো Set-এর মধ্যে সম্পর্ক (Union, Intersection, Difference) চিত্রের মাধ্যমে প্রদর্শনের একটা সহজ পদ্ধতি — সাধারণত বৃত্ত (circle) ব্যবহার করে প্রতিটা সেট দেখানো হয়, এবং তাদের ওভারল্যাপ দিয়ে সাধারণ উপাদান বোঝানো হয়।</p>
+
+      <div class="box formula">
+        <span class="tag">দুই ও তিন Set-এর জন্য মৌলিক Formula</span>
+        <div class="formula-text">
+          n(A ∪ B) = n(A) + n(B) − n(A ∩ B)<br>
+          n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A∩B) − n(B∩C) − n(A∩C) + n(A∩B∩C)
+        </div>
+      </div>
+
+      <h3>3.4 Application in Business Problems</h3>
+      <div class="box example">
+        <span class="tag">Example — Market Survey সমস্যা</span>
+        <p>একটা বাজার জরিপে দেখা গেল, ১০০ জন ক্রেতার মধ্যে ৬০ জন Product A পছন্দ করেন, ৫০ জন Product B পছন্দ করেন, এবং ২৫ জন উভয়ই পছন্দ করেন। কতজন অন্তত একটা পণ্য পছন্দ করেন?</p>
+        <p>সমাধান: n(A ∪ B) = n(A) + n(B) − n(A ∩ B) = 60 + 50 − 25 = <strong>85 জন।</strong> আর কেউই কোনোটা পছন্দ করেন না এমন ক্রেতা = 100 − 85 = 15 জন।</p>
+      </div>
+      <p>Set Theory ব্যবসায়িক ক্ষেত্রে গ্রাহক জরিপ, বাজার বিশ্লেষণ (market segmentation), পণ্যের বৈশিষ্ট্য শ্রেণীবিভাগ এবং সিদ্ধান্ত গ্রহণ প্রক্রিয়ায় ব্যাপকভাবে ব্যবহৃত হয়।</p>
+
+      <div class="quickbox">
+        <span class="tag">Quick Recall</span>
+        <ul>
+          <li>n(A ∪ B) = n(A) + n(B) − n(A ∩ B) — Venn Diagram সমস্যার সবচেয়ে গুরুত্বপূর্ণ formula।</li>
+          <li>Union = "অথবা" (or), Intersection = "এবং" (and) — এই সহজ কৌশলে মনে রাখো।</li>
+          <li>Cartesian Product-এ উপাদান সংখ্যা = m × n।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 4 ================= -->
+  <section class="chapter" id="ch4">
+    <div class="head">
+      <span class="accno">Ch. 04</span>
+      <h2>The Straight Lines &amp; Linear Equations</h2>
+    </div>
+    <div class="body">
+
+      <h3>4.1 Straight Line-এর বিভিন্ন রূপ (Different Forms of Equations)</h3>
+      <div class="box formula">
+        <span class="tag">Straight Line-এর মূল সমীকরণসমূহ</span>
+        <div class="formula-text">
+          Slope-Intercept Form: y = mx + c  (m = slope, c = y-intercept)<br>
+          Point-Slope Form: y − y₁ = m(x − x₁)  (একটা বিন্দু ও slope জানা থাকলে)<br>
+          Two-Point Form: (y − y₁)/(x − x₁) = (y₂ − y₁)/(x₂ − x₁)<br>
+          Intercept Form: x/a + y/b = 1  (a = x-intercept, b = y-intercept)<br>
+          General Form: ax + by + c = 0
+        </div>
+      </div>
+
+      <h4>Slope নির্ণয়</h4>
+      <div class="box formula">
+        <span class="tag">Slope Formula</span>
+        <div class="formula-text">m = (y₂ − y₁)/(x₂ − x₁)</div>
+      </div>
+
+      <h3>4.2 Parallel ও Perpendicular Lines</h3>
+      <div class="box">
+        <span class="tag">শর্তসমূহ</span>
+        <ul>
+          <li><strong>Parallel Lines:</strong> দুইটা রেখা সমান্তরাল হলে তাদের slope সমান হবে — m₁ = m₂</li>
+          <li><strong>Perpendicular Lines:</strong> দুইটা রেখা লম্ব (perpendicular) হলে তাদের slope-এর গুণফল −1 হবে — m₁ × m₂ = −1</li>
+        </ul>
+      </div>
+
+      <h4>Point of Intersection of Lines</h4>
+      <p>দুইটা রেখার ছেদবিন্দু (intersection point) বের করতে হলে দুইটা সমীকরণকে একসাথে সমাধান (simultaneously solve) করতে হয় — সেই (x, y) মানটাই ছেদবিন্দু।</p>
+
+      <h3>4.3 ব্যবসায়িক ক্ষেত্রে Slope-এর ব্যাখ্যা ও Marginal Concept</h3>
+      <div class="box law">
+        <span class="tag">Business-এ Slope-এর অর্থ</span>
+        <p>ব্যবসায়িক সমস্যায়, যদি একটা linear সমীকরণ y = mx + c-তে y = মোট খরচ/আয় এবং x = উৎপাদনের একক (unit) হয়, তাহলে <strong>Slope (m)</strong> হলো প্রতি একক উৎপাদনের জন্য অতিরিক্ত খরচ/আয় — একেই <strong>Marginal Cost</strong> বা <strong>Marginal Revenue</strong> বলা হয়। আর <strong>c (intercept)</strong> হলো Fixed Cost (যা উৎপাদন শূন্য হলেও থাকে)।</p>
+        <div class="formula-text">Total Cost (TC) = mx + c, যেখানে m = Marginal Cost (per unit variable cost), c = Fixed Cost</div>
+      </div>
+
+      <div class="box example">
+        <span class="tag">Example</span>
+        <p>একটা কোম্পানির Total Cost সমীকরণ: TC = 15x + 5000, যেখানে x = উৎপাদিত একক সংখ্যা। এখানে Fixed Cost = Tk. 5,000, এবং Marginal Cost = Tk. 15 প্রতি একক — অর্থাৎ প্রতিটা অতিরিক্ত একক উৎপাদনে খরচ Tk. 15 করে বাড়বে।</p>
+      </div>
+
+      <h3>4.4 Solution of Linear Equations</h3>
+      <h4>একক Linear Equation সমাধান</h4>
+      <p>একটা চলক (variable)-এর সমীকরণ সরাসরি বিচ্ছিন্ন করে (isolate) সমাধান করা হয়। যেমন: 3x + 5 = 20 ⟹ 3x = 15 ⟹ x = 5।</p>
+
+      <h4>Simultaneous Linear Equations সমাধান</h4>
+      <div class="box formula">
+        <span class="tag">পদ্ধতিসমূহ</span>
+        <ul>
+          <li><strong>Elimination Method:</strong> দুইটা সমীকরণকে যোগ/বিয়োগ করে একটা চলক বাদ দিয়ে অন্যটা বের করা</li>
+          <li><strong>Substitution Method:</strong> একটা সমীকরণ থেকে একটা চলককে অন্যটার মাধ্যমে প্রকাশ করে দ্বিতীয় সমীকরণে বসানো</li>
+          <li><strong>Matrix/Cramer's Rule Method:</strong> Matrix ও Determinant ব্যবহার করে সমাধান (Chapter 9-এ বিস্তারিত)</li>
+        </ul>
+      </div>
+      <div class="box example">
+        <span class="tag">Example — Elimination Method</span>
+        <p>2x + 3y = 12 ... (i)<br>x − y = 1 ... (ii)</p>
+        <p>(ii) থেকে x = y + 1। এটা (i)-তে বসিয়ে: 2(y+1) + 3y = 12 ⟹ 2y + 2 + 3y = 12 ⟹ 5y = 10 ⟹ y = 2। তাহলে x = 2+1 = 3। উত্তর: x = 3, y = 2।</p>
+      </div>
+
+      <div class="quickbox">
+        <span class="tag">Quick Recall</span>
+        <ul>
+          <li>y = mx + c ফর্মে m = slope (marginal concept), c = fixed value/intercept — ব্যবসায়িক প্রশ্নে এইভাবে সংযোগ করো।</li>
+          <li>Parallel: m₁ = m₂; Perpendicular: m₁ × m₂ = −1 — এই দুইটা শর্ত গুলিয়ে ফেলো না।</li>
+          <li>Simultaneous Equation সমাধানের অন্তত দুইটা পদ্ধতি (Elimination, Substitution) হাতে-কলমে practice করে রাখো।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 5 ================= -->
+  <section class="chapter" id="ch5">
+    <div class="head">
+      <span class="accno">Ch. 05</span>
+      <h2>Quadratic Equations</h2>
+    </div>
+    <div class="body">
+
+      <h3>5.1 Quadratic Equation-এর সাধারণ রূপ</h3>
+      <div class="box formula">
+        <span class="tag">সাধারণ রূপ</span>
+        <div class="formula-text">ax² + bx + c = 0  (a ≠ 0)</div>
+      </div>
+
+      <h4>Solution of Quadratic Equation — Quadratic Formula</h4>
+      <div class="box formula">
+        <span class="tag">মূল সূত্র (Roots নির্ণয়)</span>
+        <div class="formula-text">x = [−b ± √(b² − 4ac)] / 2a</div>
+      </div>
+
+      <h3>5.2 Relationship between Roots and Coefficients</h3>
+      <p>যদি একটা quadratic equation ax² + bx + c = 0-এর দুইটা root হয় α এবং β, তাহলে:</p>
+      <div class="box formula">
+        <span class="tag">Sum ও Product of Roots</span>
+        <div class="formula-text">
+          Sum of Roots: α + β = −b/a<br>
+          Product of Roots: α × β = c/a
+        </div>
+      </div>
+      <div class="box example">
+        <span class="tag">Example</span>
+        <p>x² − 7x + 12 = 0 সমীকরণের জন্য: Sum of Roots = 7/1 = 7, Product of Roots = 12/1 = 12। যাচাই: রুট দুইটা 3 ও 4 (কারণ 3+4=7, 3×4=12), যা সমীকরণটাকে সিদ্ধ করে।</p>
+      </div>
+
+      <h3>5.3 Nature of Roots — Discriminant</h3>
+      <div class="box formula">
+        <span class="tag">Discriminant (D) = b² − 4ac</span>
+        <table>
+          <thead><tr><th>Discriminant-এর মান</th><th>Roots-এর প্রকৃতি</th></tr></thead>
+          <tbody>
+            <tr><td>D &gt; 0</td><td>দুইটা ভিন্ন Real Root</td></tr>
+            <tr><td>D = 0</td><td>দুইটা সমান (equal) Real Root</td></tr>
+            <tr><td>D &lt; 0</td><td>দুইটা Imaginary/Complex Root (কোনো Real root নেই)</td></tr>
+            <tr><td>D একটা পূর্ণবর্গ সংখ্যা (perfect square) ও D &gt; 0</td><td>Root দুইটা Rational হবে</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5.4 Formation of Quadratic Equation with Given Roots</h3>
+      <div class="box formula">
+        <span class="tag">Formula</span>
+        <div class="formula-text">x² − (Sum of Roots)x + (Product of Roots) = 0</div>
+      </div>
+      <div class="box example">
+        <span class="tag">Example</span>
+        <p>যদি root দুইটা 5 এবং −2 হয়, তাহলে Sum = 5+(−2) = 3, Product = 5×(−2) = −10। সমীকরণ হবে: x² − 3x − 10 = 0।</p>
+      </div>
+
+      <h3>5.5 Curve Sketching of Linear ও Non-Linear Equations</h3>
+      <ul>
+        <li><strong>Linear Equation</strong> (y = mx + c) গ্রাফে একটা সরলরেখা (straight line) তৈরি করে।</li>
+        <li><strong>Quadratic Equation</strong> (y = ax² + bx + c) গ্রাফে একটা <strong>Parabola</strong> (অধিবৃত্ত) তৈরি করে।
+          <ul>
+            <li>যদি a &gt; 0 হয় — Parabola ওপরের দিকে খোলা (upward opening), সর্বনিম্ন বিন্দু (minimum point) থাকবে</li>
+            <li>যদি a &lt; 0 হয় — Parabola নিচের দিকে খোলা (downward opening), সর্বোচ্চ বিন্দু (maximum point) থাকবে</li>
+          </ul>
+        </li>
+        <li>Parabola-র <strong>Vertex (শীর্ষবিন্দু)</strong>-এর x-স্থানাংক: x = −b/2a</li>
+      </ul>
+
+      <div class="quickbox">
+        <span class="tag">Quick Recall</span>
+        <ul>
+          <li>Sum of Roots = −b/a, Product of Roots = c/a — মুখস্থ রাখো, root বের না করেও অনেক প্রশ্ন সমাধান করা যায়।</li>
+          <li>Discriminant (b²−4ac) দিয়ে root-এর প্রকৃতি নির্ণয় করার নিয়ম ভালোভাবে বুঝে রাখো।</li>
+          <li>a &gt; 0 হলে Parabola উপরমুখী (U আকৃতি), a &lt; 0 হলে নিচমুখী।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 6 ================= -->
+  <section class="chapter" id="ch6">
+    <div class="head">
+      <span class="accno">Ch. 06</span>
+      <h2>Permutations and Combinations</h2>
+    </div>
+    <div class="body">
+
+      <h3>6.1 Fundamental Principle of Counting</h3>
+      <div class="box law">
+        <span class="tag">Multiplication Principle</span>
+        <p>যদি একটা কাজ m ভাবে করা যায় এবং একটা দ্বিতীয় কাজ (স্বাধীনভাবে) n ভাবে করা যায়, তাহলে দুইটা কাজ একসাথে m × n ভাবে করা যাবে। এটাই Permutation ও Combination-এর মূল ভিত্তি।</p>
+      </div>
+
+      <h3>6.2 Permutation — বেসিক ধারণা</h3>
+      <p>Permutation হলো নির্দিষ্ট সংখ্যক বস্তুকে নির্দিষ্ট ক্রমে (order matters) সাজানোর পদ্ধতি। ক্রম গুরুত্বপূর্ণ — অর্থাৎ ABC এবং BCA আলাদা permutation হিসেবে গণ্য হবে।</p>
+
+      <div class="box formula">
+        <span class="tag">Permutation Formula (Things all Different)</span>
+        <div class="formula-text">
+          ⁿPᵣ = n! / (n−r)!  — n সংখ্যক ভিন্ন বস্তু থেকে r সংখ্যক বস্তু নিয়ে সাজানোর সংখ্যা<br>
+          n সংখ্যক বস্তুর সব কয়টাকে একসাথে সাজানোর সংখ্যা = n!
+        </div>
+      </div>
+
+      <h4>Permutation of Things Not All Different (Repeated Items)</h4>
+      <div class="box formula">
+        <span class="tag">Formula — কিছু বস্তু একই রকম হলে</span>
+        <div class="formula-text">যদি n সংখ্যক বস্তুর মধ্যে p সংখ্যক একরকম, q সংখ্যক আরেক রকম হয় (p+q ≤ n): সাজানোর সংখ্যা = n! / (p! × q!)</div>
+      </div>
+      <div class="box example">
+        <span class="tag">Example</span>
+        <p>"BANANA" শব্দের অক্ষরগুলো দিয়ে কতভাবে সাজানো যায়? এখানে মোট 6টা অক্ষর, তার মধ্যে A তিনবার ও N দুইবার আছে। সাজানোর সংখ্যা = 6!/(3!×2!) = 720/12 = 60 ভাবে।</p>
+      </div>
+
+      <h4>Circular Permutation</h4>
+      <div class="box formula">
+        <span class="tag">Formula</span>
+        <div class="formula-text">n সংখ্যক ভিন্ন বস্তুকে বৃত্তাকারে সাজানোর সংখ্যা = (n−1)!</div>
+        <p style="margin-top:6px;">এটা linear permutation-এর চেয়ে ভিন্ন, কারণ বৃত্তাকারে ঘোরানো (rotation) হলেও একই বিন্যাস (arrangement) হিসেবে গণ্য হয়।</p>
+      </div>
+
+      <h3>6.3 Combination — বেসিক ধারণা</h3>
+      <p>Combination হলো নির্দিষ্ট সংখ্যক বস্তু থেকে নির্দিষ্ট সংখ্যক বস্তু বাছাই (selection) করার পদ্ধতি, যেখানে ক্রম গুরুত্বপূর্ণ না — শুধু কারা নির্বাচিত হলো সেটাই গুরুত্বপূর্ণ, কোন ক্রমে হলো তা না।</p>
+
+      <div class="box formula">
+        <span class="tag">Combination Formula</span>
+        <div class="formula-text">ⁿCᵣ = n! / [r! × (n−r)!]</div>
+      </div>
+
+      <h4>Relationship between Permutation and Combination</h4>
+      <div class="box formula">
+        <span class="tag">সম্পর্ক</span>
+        <div class="formula-text">ⁿPᵣ = ⁿCᵣ × r!</div>
+        <p style="margin-top:6px;">অর্থাৎ প্রথমে r সংখ্যক বস্তু combination-এ বাছাই করে, তারপর সেগুলোকে r! ভাবে সাজালে (order দিলে) তা permutation-এ পরিণত হয়।</p>
+      </div>
+
+      <div class="box example">
+        <span class="tag">Example — Permutation বনাম Combination</span>
+        <p>৫ জন ব্যক্তি থেকে ৩ জনকে একটা কমিটির জন্য নির্বাচন করতে হবে (Combination, কারণ পদের গুরুত্ব নেই) — ⁵C₃ = 5!/(3!×2!) = 10 ভাবে।</p>
+        <p>কিন্তু যদি ৩ জনকে President, Secretary, Treasurer পদে নিয়োগ দিতে হয় (Permutation, কারণ কে কোন পদে তা গুরুত্বপূর্ণ) — ⁵P₃ = 5!/2! = 60 ভাবে।</p>
+      </div>
+
+      <div class="quickbox">
+        <span class="tag">Quick Recall</span>
+        <ul>
+          <li>Permutation = ক্রম গুরুত্বপূর্ণ (arrangement); Combination = ক্রম গুরুত্বপূর্ণ না (selection) — সবচেয়ে গুরুত্বপূর্ণ পার্থক্য।</li>
+          <li>ⁿPᵣ = n!/(n−r)!, ⁿCᵣ = n!/[r!(n−r)!] — দুইটা formula ভালোভাবে মুখস্থ রাখো।</li>
+          <li>Circular Permutation = (n−1)! — linear-এর চেয়ে আলাদা, exam-এ প্রায়ই আসে।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 7 ================= -->
+  <section class="chapter" id="ch7">
+    <div class="head">
+      <span class="accno">Ch. 07</span>
+      <h2>Progression</h2>
+    </div>
+    <div class="body">
+
+      <h3>7.1 Progression কী?</h3>
+      <p>Progression হলো একটা নির্দিষ্ট নিয়ম অনুসরণ করে সাজানো সংখ্যার ধারা। ব্যবসায়িক গণিতে প্রধানত দুই ধরনের progression গুরুত্বপূর্ণ: <strong>Arithmetic Progression (AP)</strong> এবং <strong>Geometric Progression (GP)</strong>।</p>
+
+      <h3>7.2 Arithmetic Progression (AP)</h3>
+      <p>AP-তে প্রতিটা পরবর্তী পদ আগের পদের সাথে একটা নির্দিষ্ট সংখ্যা (Common Difference, d) যোগ করে পাওয়া যায়। যেমন: 2, 5, 8, 11, ... (d = 3)।</p>
+
+      <div class="box formula">
+        <span class="tag">AP-এর মূল সূত্র</span>
+        <div class="formula-text">
+          n-তম পদ: aₙ = a + (n−1)d  (a = প্রথম পদ, d = common difference)<br>
+          n পদের যোগফল: Sₙ = n/2 × [2a + (n−1)d]  অথবা  Sₙ = n/2 × (a + l)  [l = শেষ পদ]
+        </div>
+      </div>
+
+      <div class="box example">
+        <span class="tag">Example — AP</span>
+        <p>একটা AP: 3, 7, 11, 15, ... এখানে a=3, d=4। ১০ম পদ = 3 + (10−1)×4 = 3 + 36 = 39। প্রথম ১০ পদের যোগফল = 10/2 × [2×3 + 9×4] = 5 × [6+36] = 5×42 = 210।</p>
+      </div>
+
+      <h3>7.3 Geometric Progression (GP)</h3>
+      <p>GP-তে প্রতিটা পরবর্তী পদ আগের পদকে একটা নির্দিষ্ট সংখ্যা (Common Ratio, r) দিয়ে গুণ করে পাওয়া যায়। যেমন: 2, 6, 18, 54, ... (r = 3)।</p>
+
+      <div class="box formula">
+        <span class="tag">GP-এর মূল সূত্র</span>
+        <div class="formula-text">
+          n-তম পদ: aₙ = a × rⁿ⁻¹  (a = প্রথম পদ, r = common ratio)<br>
+          n পদের যোগফল (r ≠ 1): Sₙ = a(rⁿ − 1)/(r − 1)  [r &gt; 1 হলে] অথবা Sₙ = a(1 − rⁿ)/(1 − r)  [r &lt; 1 হলে]<br>
+          অসীম পদের যোগফল (|r| &lt; 1): S∞ = a/(1 − r)
+        </div>
+      </div>
+
+      <div class="box example">
+        <span class="tag">Example — GP</span>
+        <p>একটা GP: 3, 6, 12, 24, ... এখানে a=3, r=2। ৫ম পদ = 3×2⁴ = 3×16 = 48। প্রথম ৫ পদের যোগফল = 3(2⁵−1)/(2−1) = 3×31 = 93।</p>
+      </div>
+
+      <h3>7.4 Progression ব্যবহার করে Present Value ও Future Value নির্ণয়</h3>
+      <div class="box law">
+        <span class="tag">Business-এ GP-এর প্রয়োগ — কেন গুরুত্বপূর্ণ</span>
+        <p>Compound Interest-এ প্রতি বছর আসল টাকা একটা নির্দিষ্ট হারে (1+i) গুণ হয় — এটা ঠিক Geometric Progression-এর মতোই আচরণ করে (common ratio = 1+i)। তাই Future Value ও Present Value নির্ণয়ে GP-এর সূত্র সরাসরি প্রয়োগ করা যায়।</p>
+        <div class="formula-text">
+          Future Value: FV = PV × (1+i)ⁿ  (GP-এর n-তম পদের মতোই ফর্ম)<br>
+          Present Value: PV = FV / (1+i)ⁿ
+        </div>
+      </div>
+
+      <div class="box example">
+        <span class="tag">Example — Business Problem</span>
+        <p>একজন ব্যবসায়ী Tk. 10,000 বার্ষিক ১০% চক্রবৃদ্ধি সুদে ৩ বছরের জন্য বিনিয়োগ করলে Future Value কত হবে? FV = 10,000 × (1.10)³ = 10,000 × 1.331 = <strong>Tk. 13,310</strong>।</p>
+      </div>
+
+      <div class="quickbox">
+        <span class="tag">Quick Recall</span>
+        <ul>
+          <li>AP = যোগ-ভিত্তিক (common difference), GP = গুণ-ভিত্তিক (common ratio) — মূল পার্থক্য এটাই।</li>
+          <li>aₙ = a+(n−1)d [AP] বনাম aₙ = a×rⁿ⁻¹ [GP] — দুইটা সূত্র আলাদা রাখো।</li>
+          <li>Compound Interest ও GP-এর মধ্যে সরাসরি সম্পর্ক — FV = PV(1+i)ⁿ ফর্মটা GP-র n-তম পদের মতোই।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 8 ================= -->
+  <section class="chapter" id="ch8">
+    <div class="head">
+      <span class="accno">Ch. 08</span>
+      <h2>Mathematics of Finance</h2>
+    </div>
+    <div class="body">
+
+      <h3>8.1 Simple Interest ও Compound Interest</h3>
+      <div class="box formula">
+        <span class="tag">Simple Interest (SI)</span>
+        <div class="formula-text">SI = (P × R × T) / 100  (P = আসল, R = বার্ষিক সুদের হার %, T = সময় বছরে)<br>Amount = P + SI = P(1 + RT/100)</div>
+      </div>
+      <div class="box formula">
+        <span class="tag">Compound Interest (CI)</span>
+        <div class="formula-text">Amount (A) = P(1 + i)ⁿ  (i = প্রতি period-এর সুদের হার দশমিকে, n = period সংখ্যা)<br>Compound Interest = A − P</div>
+        <p style="margin-top:6px;">যদি সুদ বছরে একাধিকবার (m বার) চক্রবৃদ্ধি হয়, তাহলে: A = P(1 + i/m)^(mn)</p>
+      </div>
+      <div class="box example">
+        <span class="tag">Example</span>
+        <p>Tk. 5,000, বার্ষিক ৮% হারে ২ বছরের জন্য চক্রবৃদ্ধি সুদে বিনিয়োগ করলে: A = 5000(1.08)² = 5000 × 1.1664 = Tk. 5,832। Compound Interest = 5,832 − 5,000 = Tk. 832।</p>
+      </div>
+
+      <h3>8.2 Annuities</h3>
+      <p>Annuity হলো নির্দিষ্ট সময় অন্তর অন্তর (সাধারণত সমান পরিমাণে) নিয়মিত অর্থপ্রদান বা প্রাপ্তির একটা ধারা — যেমন মাসিক কিস্তি, বীমার প্রিমিয়াম, পেনশন।</p>
+
+      <div class="box formula">
+        <span class="tag">Future Value of Annuity (Ordinary Annuity)</span>
+        <div class="formula-text">FV = A × [(1+i)ⁿ − 1] / i  (A = প্রতি কিস্তির পরিমাণ)</div>
+      </div>
+      <div class="box formula">
+        <span class="tag">Present Value of Annuity</span>
+        <div class="formula-text">PV = A × [1 − (1+i)⁻ⁿ] / i</div>
+      </div>
+
+      <div class="box example">
+        <span class="tag">Example — Annuity</span>
+        <p>প্রতি বছর শেষে Tk. 2,000 করে ৫ বছর ধরে জমা দিলে, বার্ষিক ১০% সুদে Future Value কত হবে?</p>
+        <p>FV = 2000 × [(1.10)⁵ − 1] / 0.10 = 2000 × [1.61051 − 1]/0.10 = 2000 × 6.1051 = <strong>Tk. 12,210.20</strong></p>
+      </div>
+
+      <h3>8.3 Sinking Fund</h3>
+      <p>Sinking Fund হলো এমন একটা তহবিল, যেখানে ভবিষ্যতে একটা নির্দিষ্ট লক্ষ্য পরিমাণ (যেমন ঋণ পরিশোধ বা সম্পদ প্রতিস্থাপনের জন্য) জমা করার লক্ষ্যে নিয়মিতভাবে (annuity আকারে) টাকা জমানো হয়, যাতে সুদসহ ভবিষ্যতে সেই লক্ষ্য মূল্যে পৌঁছানো যায়।</p>
+      <div class="box formula">
+        <span class="tag">Sinking Fund Deposit নির্ণয়</span>
+        <div class="formula-text">A = FV × i / [(1+i)ⁿ − 1]  (FV = ভবিষ্যতের লক্ষ্য পরিমাণ, A = প্রতি period-এ জমা করতে হবে এমন পরিমাণ)</div>
+      </div>
+      <div class="box example">
+        <span class="tag">Example</span>
+        <p>৫ বছর পর Tk. 50,000 প্রয়োজন হবে। বার্ষিক ৮% সুদে প্রতি বছর কত জমা করতে হবে? A = 50,000 × 0.08 / [(1.08)⁵ − 1] = 4000/0.4693 ≈ <strong>Tk. 8,523</strong> প্রতি বছর।</p>
+      </div>
+
+      <h3>8.4 Discount</h3>
+      <p>Discount বলতে বোঝায় ভবিষ্যতের কোনো মূল্য (Face Value/Maturity Value) থেকে বর্তমান মূল্যে (Present Value) আনতে যে পরিমাণ বিয়োগ করা হয়। বিশেষত bond বা bill discounting-এ ব্যবহৃত হয়।</p>
+      <div class="box formula">
+        <span class="tag">Bank Discount (সাধারণ পদ্ধতি)</span>
+        <div class="formula-text">Bank Discount = Face Value × Discount Rate × Time<br>Proceeds (প্রকৃত প্রাপ্ত টাকা) = Face Value − Bank Discount</div>
+      </div>
+
+      <h3>8.5 Amortization</h3>
+      <p>Amortization হলো একটা ঋণকে (loan) নির্দিষ্ট সময়ে সমান কিস্তিতে (আসল + সুদ একসাথে) পরিশোধ করার প্রক্রিয়া — প্রতিটা কিস্তিতে কিছু অংশ সুদ এবং কিছু অংশ আসল পরিশোধে যায়।</p>
+      <div class="box formula">
+        <span class="tag">Amortization — কিস্তির পরিমাণ (Equal Installment) নির্ণয়</span>
+        <div class="formula-text">A = PV × i / [1 − (1+i)⁻ⁿ]  (PV = ঋণের মূল পরিমাণ, A = প্রতি কিস্তির পরিমাণ)</div>
+        <p style="margin-top:6px;">এটা Present Value of Annuity সূত্রেরই বিপরীত প্রয়োগ — এখানে PV জানা, A অজানা।</p>
+      </div>
+      <div class="box example">
+        <span class="tag">Example</span>
+        <p>Tk. 100,000 ঋণ বার্ষিক ১০% সুদে ৩ বছরে সমান কিস্তিতে (amortize) পরিশোধ করতে হলে প্রতি বছরের কিস্তি কত হবে?</p>
+        <p>A = 100,000 × 0.10 / [1 − (1.10)⁻³] = 10,000/0.2487 ≈ <strong>Tk. 40,211</strong> প্রতি বছর।</p>
+      </div>
+
+      <div class="quickbox">
+        <span class="tag">Quick Recall</span>
+        <ul>
+          <li>SI = PRT/100 (সরল); CI: A = P(1+i)ⁿ (চক্রবৃদ্ধি) — সময়ের সাথে সাথে CI-এর পার্থক্য বাড়তে থাকে।</li>
+          <li>Annuity-এর FV ও PV formula আলাদা — কোনটা কখন ব্যবহার করবে বুঝে রাখো (ভবিষ্যতে জমা হবে vs. এখনই মূল্য কত)।</li>
+          <li>Sinking Fund = ভবিষ্যতের লক্ষ্য পূরণে জমা করা; Amortization = বর্তমান ঋণ পরিশোধ করা — উদ্দেশ্য উল্টো, তাই formula-ও ভিন্ন দিক থেকে আসে (FV vs PV of annuity)।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 9 ================= -->
+  <section class="chapter" id="ch9">
+    <div class="head">
+      <span class="accno">Ch. 09</span>
+      <h2>Matrices &amp; Determinants</h2>
+    </div>
+    <div class="body">
+
+      <h3>9.1 Matrix — বেসিক ধারণা</h3>
+      <p>Matrix হলো সংখ্যার একটা আয়তাকার (rectangular) বিন্যাস, সারি (row) ও কলাম (column) আকারে সাজানো। m সারি ও n কলামের একটা matrix-কে m×n order-এর matrix বলা হয়।</p>
+
+      <h4>Types of Matrices</h4>
+      <table>
+        <thead><tr><th>ধরন</th><th>ব্যাখ্যা</th></tr></thead>
+        <tbody>
+          <tr><td>Row Matrix</td><td>শুধু একটা সারি থাকে (1×n)</td></tr>
+          <tr><td>Column Matrix</td><td>শুধু একটা কলাম থাকে (m×1)</td></tr>
+          <tr><td>Square Matrix</td><td>সারি সংখ্যা = কলাম সংখ্যা (n×n)</td></tr>
+          <tr><td>Diagonal Matrix</td><td>Square matrix, যেখানে diagonal ছাড়া বাকি সব উপাদান শূন্য</td></tr>
+          <tr><td>Identity Matrix (I)</td><td>Diagonal matrix যার diagonal-এর সব উপাদান 1</td></tr>
+          <tr><td>Null/Zero Matrix</td><td>সব উপাদান শূন্য</td></tr>
+          <tr><td>Transpose Matrix (Aᵀ)</td><td>মূল matrix-এর সারি ও কলাম পরস্পর বদলে দিলে যা পাওয়া যায়</td></tr>
+        </tbody>
+      </table>
+
+      <h4>Operation on Matrices</h4>
+      <div class="box formula">
+        <span class="tag">মূল Operation</span>
+        <ul>
+          <li><strong>Addition/Subtraction:</strong> শুধু একই order-এর matrix-এর মধ্যে সম্ভব, উপাদান অনুযায়ী (element-wise) যোগ/বিয়োগ হয়</li>
+          <li><strong>Scalar Multiplication:</strong> matrix-এর প্রতিটা উপাদানকে একটা সংখ্যা দিয়ে গুণ করা</li>
+          <li><strong>Matrix Multiplication:</strong> প্রথম matrix-এর কলাম সংখ্যা = দ্বিতীয় matrix-এর সারি সংখ্যা হতে হবে (A হলো m×n, B হলো n×p হলে, AB হবে m×p)</li>
+        </ul>
+      </div>
+
+      <h3>9.2 Solution of Simultaneous Linear Equations (Matrix Method)</h3>
+      <p>সমীকরণগুলোকে AX = B আকারে লেখা যায়, যেখানে A = coefficient matrix, X = variable matrix, B = constant matrix। তারপর X = A⁻¹B ব্যবহার করে সমাধান করা যায় (A⁻¹ = A-এর inverse)।</p>
+
+      <h3>9.3 Determinants</h3>
+      <p>Determinant হলো একটা Square Matrix-এর সাথে যুক্ত একটা নির্দিষ্ট সংখ্যা (scalar value), যা matrix-এর গুরুত্বপূর্ণ বৈশিষ্ট্য (যেমন সমীকরণের সমাধান আছে কিনা) নির্দেশ করে।</p>
+
+      <h4>2×2 Matrix-এর Determinant</h4>
+      <div class="box formula">
+        <span class="tag">Formula</span>
+        <div class="formula-text">A = | a  b |<br>&nbsp;&nbsp;&nbsp;| c  d |<br>|A| = ad − bc</div>
+      </div>
+
+      <h4>3×3 Matrix-এর Determinant — Sarrus Diagram</h4>
+      <div class="box formula">
+        <span class="tag">Sarrus' Rule</span>
+        <p>3×3 Matrix-এর ক্ষেত্রে প্রথম দুই কলাম matrix-এর ডানপাশে পুনরায় লিখে, তারপর তির্যকভাবে (diagonal) গুণফলের যোগ-বিয়োগ করে determinant বের করা হয় — এই পদ্ধতিকে Sarrus Diagram বলা হয়।</p>
+        <div class="formula-text">|A| = (Primary Diagonal-এর গুণফলের যোগফল) − (Secondary Diagonal-এর গুণফলের যোগফল)</div>
+      </div>
+
+      <h4>Properties of Determinants</h4>
+      <ul>
+        <li>কোনো একটা সারি/কলাম সম্পূর্ণ শূন্য হলে, Determinant-এর মান শূন্য হবে।</li>
+        <li>দুইটা সারি/কলাম একই রকম (identical) হলে, Determinant শূন্য হবে।</li>
+        <li>দুইটা সারি/কলাম পরস্পর বদল করলে Determinant-এর চিহ্ন (sign) পরিবর্তিত হয়।</li>
+        <li>একটা সারি/কলামের প্রতিটা উপাদানকে একটা সংখ্যা দিয়ে গুণ করলে, Determinant-ও সেই সংখ্যা দিয়ে গুণ হয়।</li>
+      </ul>
+
+      <h3>9.4 Cramer's Rule</h3>
+      <div class="box formula">
+        <span class="tag">Cramer's Rule — Simultaneous Equation সমাধান</span>
+        <p>দুইটা সমীকরণ a₁x + b₁y = c₁ এবং a₂x + b₂y = c₂-এর জন্য:</p>
+        <div class="formula-text">x = D_x / D,  y = D_y / D</div>
+        <p style="margin-top:6px;">যেখানে D = coefficient matrix-এর determinant, D_x = D-তে x-এর কলাম c₁,c₂ দিয়ে প্রতিস্থাপন করে পাওয়া determinant, D_y = একইভাবে y-এর কলাম প্রতিস্থাপন করে পাওয়া determinant।</p>
+      </div>
+      <div class="box example">
+        <span class="tag">Example — Cramer's Rule</span>
+        <p>2x + 3y = 8 এবং x − y = −1 সমাধান করো।</p>
+        <p>D = |2 3; 1 −1| = 2(−1) − 3(1) = −2−3 = −5<br>
+        D_x = |8 3; −1 −1| = 8(−1) − 3(−1) = −8+3 = −5 ⟹ x = −5/−5 = 1<br>
+        D_y = |2 8; 1 −1| = 2(−1) − 8(1) = −2−8 = −10 ⟹ y = −10/−5 = 2</p>
+        <p>উত্তর: x = 1, y = 2।</p>
+      </div>
+
+      <h3>9.5 Leontief Input-Output Model</h3>
+      <div class="box law">
+        <span class="tag">ব্যবসায়িক প্রয়োগ — Input-Output Analysis</span>
+        <p>Leontief Input-Output Model অর্থনীতির বিভিন্ন খাত (sector) একে অপরের ওপর কীভাবে নির্ভরশীল (একটা খাতের output অন্য খাতের input হিসেবে ব্যবহৃত হয়) তা matrix algebra দিয়ে বিশ্লেষণ করে। এতে একটা <strong>Technology/Coefficient Matrix (A)</strong> ব্যবহার করে চূড়ান্ত চাহিদা (final demand) পূরণে প্রতিটা খাতে কতটা মোট উৎপাদন প্রয়োজন তা নির্ণয় করা হয়।</p>
+        <div class="formula-text">X = (I − A)⁻¹ D  (X = মোট প্রয়োজনীয় উৎপাদন, I = Identity Matrix, A = Technology Matrix, D = Final Demand)</div>
+      </div>
+
+      <div class="quickbox">
+        <span class="tag">Quick Recall</span>
+        <ul>
+          <li>2×2 Determinant: ad − bc — সবচেয়ে বেশি ব্যবহৃত সহজ সূত্র।</li>
+          <li>Cramer's Rule-এ x = Dₓ/D, y = D_y/D — coefficient প্রতিস্থাপন করার নিয়ম ভালোভাবে বুঝে নাও।</li>
+          <li>Matrix Multiplication-এর শর্ত: প্রথমটার কলাম = দ্বিতীয়টার সারি — এই শর্ত ছাড়া গুণ করা যায় না।</li>
+          <li>Leontief Model = (I−A)⁻¹D — ফর্মটা মনে রাখলে conceptual প্রশ্নে সুবিধা হবে।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 10 ================= -->
+  <section class="chapter" id="ch10">
+    <div class="head">
+      <span class="accno">Ch. 10</span>
+      <h2>Differentiation, Integration &amp; Use in Business</h2>
+    </div>
+    <div class="body">
+
+      <h3>10.1 Differentiation — বেসিক ধারণা</h3>
+      <p>Differentiation হলো একটা function কতটা দ্রুত পরিবর্তিত হচ্ছে (rate of change) তা নির্ণয়ের প্রক্রিয়া। y = f(x) হলে, dy/dx হলো x-এর সাপেক্ষে y-এর পরিবর্তনের হার।</p>
+
+      <h4>Differentiation of Algebraic Functions</h4>
+      <div class="box formula">
+        <span class="tag">মূল সূত্রসমূহ</span>
+        <div class="formula-text">
+          d/dx(xⁿ) = n·xⁿ⁻¹  (Power Rule)<br>
+          d/dx(constant) = 0<br>
+          d/dx(u ± v) = du/dx ± dv/dx  (Sum/Difference Rule)<br>
+          d/dx(uv) = u·dv/dx + v·du/dx  (Product Rule)<br>
+          d/dx(u/v) = [v·du/dx − u·dv/dx] / v²  (Quotient Rule)<br>
+          Chain Rule: dy/dx = dy/du × du/dx
+        </div>
+      </div>
+
+      <h4>Transcendental Functions</h4>
+      <p><strong>Transcendental Function</strong> হলো এমন function যা সাধারণ algebraic operation (যোগ, বিয়োগ, গুণ, ভাগ, মূল) দিয়ে প্রকাশ করা যায় না — যেমন Exponential Function (eˣ), Logarithmic Function (ln x), এবং Trigonometric Function (sin x, cos x)।</p>
+      <div class="box formula">
+        <span class="tag">Transcendental Function-এর Differentiation</span>
+        <div class="formula-text">
+          d/dx(eˣ) = eˣ<br>
+          d/dx(ln x) = 1/x<br>
+          d/dx(aˣ) = aˣ · ln a<br>
+          d/dx(sin x) = cos x<br>
+          d/dx(cos x) = −sin x
+        </div>
+      </div>
+
+      <h3>10.2 dy/dx-এর জ্যামিতিক ব্যাখ্যা (Geometric Interpretation) ও Marginal Concept</h3>
+      <div class="box law">
+        <span class="tag">জ্যামিতিক অর্থ</span>
+        <p>কোনো curve y = f(x)-এর একটা নির্দিষ্ট বিন্দুতে <strong>dy/dx</strong> হলো সেই বিন্দুতে curve-এর <strong>Tangent (স্পর্শক রেখা)</strong>-এর Slope।</p>
+      </div>
+      <div class="box formula">
+        <span class="tag">Business-এ Marginal Concept — Differentiation-এর প্রয়োগ</span>
+        <div class="formula-text">
+          Marginal Cost (MC) = d(TC)/dx  (Total Cost-কে উৎপাদন x-এর সাপেক্ষে ডিফারেনশিয়েট করলে)<br>
+          Marginal Revenue (MR) = d(TR)/dx<br>
+          Marginal Profit = d(Profit)/dx = MR − MC
+        </div>
+        <p style="margin-top:6px;">অর্থাৎ Marginal মানে হলো একক (unit) উৎপাদন/বিক্রয় বাড়ালে সংশ্লিষ্ট রাশিতে (cost, revenue, profit) কতটা পরিবর্তন হবে — Derivative দিয়ে এটাই পরিমাপ করা হয়।</p>
+      </div>
+
+      <div class="box example">
+        <span class="tag">Example</span>
+        <p>একটা কোম্পানির Total Revenue: TR = 100x − 2x²। Marginal Revenue = d(TR)/dx = 100 − 4x। যখন x = 10 একক বিক্রি হয়, MR = 100 − 40 = Tk. 60 — অর্থাৎ ১১তম একক বিক্রি করলে আয় প্রায় Tk. 60 বাড়বে।</p>
+      </div>
+
+      <h3>10.3 Maxima ও Minima নির্ণয়</h3>
+      <div class="box formula">
+        <span class="tag">শর্তসমূহ (Test for Maxima and Minima)</span>
+        <ol>
+          <li><strong>First Order Condition:</strong> dy/dx = 0 সমাধান করে Critical Point (x-এর মান) বের করা।</li>
+          <li><strong>Second Order Condition (Test):</strong> সেই critical point-এ d²y/dx² নির্ণয় করা —
+            <ul>
+              <li>যদি d²y/dx² &lt; 0 হয় ⟹ Maximum Point</li>
+              <li>যদি d²y/dx² &gt; 0 হয় ⟹ Minimum Point</li>
+              <li>যদি d²y/dx² = 0 হয় ⟹ আরও উচ্চতর derivative পরীক্ষা করতে হবে (সম্ভবত Inflexion Point)</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+      <h4>Point of Inflexion</h4>
+      <p><strong>Point of Inflexion</strong> হলো curve-এর সেই বিন্দু যেখানে curve-এর বক্রতা (concavity) দিক পরিবর্তন করে — অর্থাৎ Concave Up থেকে Concave Down-এ (বা উল্টোটা) পরিবর্তিত হয়। এই বিন্দুতে d²y/dx² = 0 হয় এবং এর দুই পাশে d²y/dx²-এর চিহ্ন পরিবর্তিত হয় (কিন্তু এটা Maximum বা Minimum না)।</p>
+
+      <div class="box example">
+        <span class="tag">Example — Profit Maximization</span>
+        <p>একটা কোম্পানির Profit function: P = −2x² + 40x − 100। সর্বোচ্চ মুনাফা কোন উৎপাদন স্তরে হবে?</p>
+        <p>dP/dx = −4x + 40 = 0 ⟹ x = 10। যাচাই: d²P/dx² = −4 &lt; 0 ⟹ এটা Maximum Point। সর্বোচ্চ Profit = −2(10)² + 40(10) − 100 = −200+400−100 = <strong>Tk. 100</strong>, যখন x = 10 একক উৎপাদিত হয়।</p>
+      </div>
+
+      <h3>10.4 Integration — বেসিক ধারণা</h3>
+      <p>Integration হলো Differentiation-এর বিপরীত প্রক্রিয়া (Antiderivative) — একটা function-এর derivative জানা থাকলে মূল function খুঁজে বের করা, অথবা কোনো curve-এর নিচের ক্ষেত্রফল (area under curve) নির্ণয় করা।</p>
+
+      <div class="box formula">
+        <span class="tag">Different Rules of Integration</span>
+        <div class="formula-text">
+          ∫xⁿ dx = xⁿ⁺¹/(n+1) + C  (n ≠ −1)  — Power Rule<br>
+          ∫(1/x) dx = ln|x| + C<br>
+          ∫eˣ dx = eˣ + C<br>
+          ∫k dx = kx + C  (k = constant)<br>
+          ∫[f(x) ± g(x)] dx = ∫f(x)dx ± ∫g(x)dx
+        </div>
+      </div>
+
+      <h4>Indefinite ও Definite Integral</h4>
+      <div class="box">
+        <span class="tag">পার্থক্য</span>
+        <p><strong>Indefinite Integral</strong> (∫f(x)dx): সাধারণ সমাধান, যাতে একটা arbitrary constant (C) যুক্ত থাকে — একটা নির্দিষ্ট মান দেয় না, বরং একটা function-এর পরিবার (family of functions) প্রকাশ করে।</p>
+        <p style="margin-top:6px;"><strong>Definite Integral</strong> (∫ₐᵇ f(x)dx): নির্দিষ্ট সীমার (limits a থেকে b) মধ্যে একটা নির্দিষ্ট সংখ্যাসূচক মান দেয় — এটা curve-এর নিচের ক্ষেত্রফল বোঝায়।</p>
+        <div class="formula-text">∫ₐᵇ f(x)dx = F(b) − F(a)  [যেখানে F(x) হলো f(x)-এর Antiderivative]</div>
+      </div>
+
+      <div class="box example">
+        <span class="tag">Example — Business-এ Integration-এর ব্যবহার</span>
+        <p>যদি Marginal Cost function MC = 6x + 4 জানা থাকে, তাহলে Total Cost function বের করতে Integration ব্যবহার করা হয়: TC = ∫(6x+4)dx = 3x² + 4x + C, যেখানে C = Fixed Cost (x=0 হলে TC = C হয়)।</p>
+      </div>
+
+      <div class="quickbox">
+        <span class="tag">Quick Recall</span>
+        <ul>
+          <li>Marginal Cost/Revenue = Derivative (dy/dx); Total Cost/Revenue ফিরে পেতে হলে Integration করতে হয় — এই দুইমুখী সম্পর্ক ভালোভাবে বুঝে রাখো।</li>
+          <li>dy/dx = 0 বসিয়ে Critical Point, তারপর d²y/dx² দিয়ে Maxima/Minima যাচাই — এই দুই-ধাপ পদ্ধতি মুখস্থ রাখো।</li>
+          <li>d²y/dx² &lt; 0 = Maximum, d²y/dx² &gt; 0 = Minimum — উল্টো মনে রাখলে exam-এ ভুল হবে, তাই খেয়াল রেখো।</li>
+          <li>Definite Integral একটা সংখ্যা দেয় (area), Indefinite Integral একটা function দেয় (+C সহ)।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="ledger-divider">
+
+  <section class="chapter">
+    <div class="head">
+      <span class="accno">Final Notes</span>
+      <h2>Exam-এর আগে শেষ Revision Checklist</h2>
+    </div>
+    <div class="body">
+      <div class="box example">
+        <span class="tag">দ্রুত Revision-এর জন্য যা করবে</span>
+        <ol>
+          <li>প্রতিটা chapter-এর <strong>লাল (formula)</strong> বক্সগুলো একবার চোখ বুলিয়ে নাও — Business Mathematics-এ প্রায় সব প্রশ্নই formula-নির্ভর numerical।</li>
+          <li>প্রতিটা Example নিজে হাতে-কলমে আবার সমাধান করার চেষ্টা করো — শুধু পড়লে math মনে থাকে না, করলে থাকে।</li>
+          <li>প্রতিটা chapter শেষে থাকা <strong>Quick Recall</strong> অংশটা শেষ মুহূর্তের revision-এর জন্য সবচেয়ে কার্যকর।</li>
+          <li>Quadratic Equations, Permutation-Combination, Progression (AP/GP), Mathematics of Finance, এবং Differentiation-এর Maxima/Minima — এই পাঁচটা টপিকে numerical practice সবচেয়ে বেশি জরুরি, কারণ এগুলো থেকেই বড় নম্বরের প্রশ্ন আসে।</li>
+        </ol>
+      </div>
+      <a class="top-link" href="#ch1">↑ শুরুতে ফিরে যাও</a>
+    </div>
+  </section>
+
+  </main>
+</div>
+
+<script>
+  const links = document.querySelectorAll('.sidebar a');
+  const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function onScroll(){
+    let idx = 0;
+    const y = window.scrollY + 120;
+    sections.forEach((sec, i) => { if (sec.offsetTop <= y) idx = i; });
+    links.forEach(a => a.classList.remove('active'));
+    if (links[idx]) links[idx].classList.add('active');
+  }
+  window.addEventListener('scroll', onScroll);
+  onScroll();
+</script>
+</body>
+</html>
